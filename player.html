@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>培训课程</title>
+</head>
+<body style="text-align:center; padding:20px; background:#f0f0f0;">
+  <h2>请认真观看课程视频</h2>
+  <video id="v" width="800" height="450" controls>
+    <source src="lesson1.mp4" type="video/mp4">
+    您的浏览器不支持视频。
+  </video>
+  <p id="msg" style="color:red;">禁止快进！必须完整观看。</p>
+
+  <script>
+    const v = document.getElementById('v');
+    let last = 0;
+    let done = false;
+
+    v.addEventListener('timeupdate', () => {
+      if (!done && v.currentTime > last + 1.5) {
+        v.currentTime = last; // 快进了就拉回来
+      } else {
+        last = v.currentTime;
+      }
+    });
+
+    v.addEventListener('ended', () => {
+      done = true;
+      document.getElementById('msg').innerHTML = '<span style="color:green;">✅ 视频已看完，学习完成！</span>';
+    });
+  </script>
+</body>
+</html>
